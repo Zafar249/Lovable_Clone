@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple Calculator App</title>
+    <link rel="stylesheet" href="style.css">
+    <script defer src="script.js"></script>
+</head>
+<body>
+    <div id="calculator" class="calculator">
+        <div id="display" class="display" aria-live="polite"></div>
+        <div class="buttons">
+            <!-- Digits -->
+            <button data-action="digit" data-value="7" aria-label="Seven">7</button>
+            <button data-action="digit" data-value="8" aria-label="Eight">8</button>
+            <button data-action="digit" data-value="9" aria-label="Nine">9</button>
+            <button data-action="operator" data-value="/" aria-label="Divide">/</button>
+
+            <button data-action="digit" data-value="4" aria-label="Four">4</button>
+            <button data-action="digit" data-value="5" aria-label="Five">5</button>
+            <button data-action="digit" data-value="6" aria-label="Six">6</button>
+            <button data-action="operator" data-value="*" aria-label="Multiply">*</button>
+
+            <button data-action="digit" data-value="1" aria-label="One">1</button>
+            <button data-action="digit" data-value="2" aria-label="Two">2</button>
+            <button data-action="digit" data-value="3" aria-label="Three">3</button>
+            <button data-action="operator" data-value="-" aria-label="Subtract">-</button>
+
+            <button data-action="digit" data-value="0" aria-label="Zero">0</button>
+            <button data-action="decimal" data-value="." aria-label="Decimal point">.</button>
+            <button data-action="clear" data-value="C" aria-label="Clear">C</button>
+            <button data-action="operator" data-value="+" aria-label="Add">+</button>
+
+            <button data-action="backspace" data-value="⌫" aria-label="Backspace">⌫</button>
+            <button data-action="equals" data-value="=" aria-label="Equals">=</button>
+        </div>
+    </div>
+</body>
+</html>

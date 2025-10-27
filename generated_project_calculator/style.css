@@ -1,0 +1,181 @@
+/*
+    style.css – Calculator styling
+    Implements base layout, calculator container, display, button grid, and responsive adjustments.
+    Uses CSS variables for easy theming.
+*/
+
+/* --------------------------------------------------- */
+/*                     Variables                       */
+/* --------------------------------------------------- */
+:root {
+    /* Neutral palette */
+    --bg-color: #f0f2f5;               /* Page background */
+    --calc-bg: #ffffff;                /* Calculator container */
+    --calc-shadow: rgba(0, 0, 0, 0.1);
+    --display-bg: #e9ecef;             /* Display background */
+    --display-text: #212529;           /* Display text */
+    --button-bg: #ffffff;              /* General button background */
+    --button-border: #ced4da;          /* General button border */
+    --button-text: #212529;            /* General button text */
+    --button-hover-bg: #e2e6ea;        /* Hover background */
+    --operator-bg: #ff9500;            /* Operator button background */
+    --operator-text: #ffffff;          /* Operator button text */
+    --operator-hover-bg: #e08900;      /* Operator hover */
+    --clear-bg: #ff3b30;               /* Clear button background */
+    --clear-text: #ffffff;             /* Clear button text */
+    --clear-hover-bg: #e03228;         /* Clear hover */
+    --backspace-bg: #8e8e93;           /* Backspace button background */
+    --backspace-text: #ffffff;         /* Backspace button text */
+    --backspace-hover-bg: #77777e;     /* Backspace hover */
+    --font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --border-radius: 8px;
+    --transition-duration: 0.15s;
+}
+
+/* --------------------------------------------------- */
+/*                     Base Layout                     */
+/* --------------------------------------------------- */
+body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg-color);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    font-family: var(--font-family);
+    color: var(--button-text);
+}
+
+/* --------------------------------------------------- */
+/*                 Calculator Container                 */
+/* --------------------------------------------------- */
+.calculator {
+    max-width: 400px;
+    width: 100%;
+    background: var(--calc-bg);
+    border-radius: var(--border-radius);
+    box-shadow: 0 4px 12px var(--calc-shadow);
+    padding: 1.5rem;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+/* --------------------------------------------------- */
+/*                     Display Area                    */
+/* --------------------------------------------------- */
+.display {
+    height: 3rem;
+    font-size: 1.5rem;
+    line-height: 3rem;
+    text-align: right;
+    background: var(--display-bg);
+    color: var(--display-text);
+    border: 1px solid var(--button-border);
+    border-radius: var(--border-radius);
+    padding: 0 0.75rem;
+    overflow-x: auto;
+    overflow-y: hidden;
+    white-space: nowrap;
+    box-sizing: border-box;
+}
+
+/* --------------------------------------------------- */
+/*                    Buttons Grid                     */
+/* --------------------------------------------------- */
+.buttons {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+}
+
+/* --------------------------------------------------- */
+/*                  Individual Buttons                */
+/* --------------------------------------------------- */
+.buttons button {
+    font-size: 1.25rem;
+    padding: 0.75rem;
+    background: var(--button-bg);
+    color: var(--button-text);
+    border: 1px solid var(--button-border);
+    border-radius: var(--border-radius);
+    cursor: pointer;
+    transition: background var(--transition-duration) ease, transform var(--transition-duration) ease;
+    min-height: 3rem;
+    min-width: 3rem;
+    box-sizing: border-box;
+}
+
+.buttons button:hover,
+.buttons button:focus {
+    background: var(--button-hover-bg);
+    outline: none;
+    transform: translateY(-1px);
+}
+
+/* Operator buttons */
+.buttons button.operator,
+button[data-action="operator"] {
+    background: var(--operator-bg);
+    color: var(--operator-text);
+    border-color: var(--operator-bg);
+}
+
+.buttons button.operator:hover,
+button[data-action="operator"]:hover,
+.buttons button.operator:focus,
+button[data-action="operator"]:focus {
+    background: var(--operator-hover-bg);
+}
+
+/* Clear button */
+.buttons button.clear,
+button[data-action="clear"] {
+    background: var(--clear-bg);
+    color: var(--clear-text);
+    border-color: var(--clear-bg);
+}
+
+.buttons button.clear:hover,
+button[data-action="clear"]:hover,
+.buttons button.clear:focus,
+button[data-action="clear"]:focus {
+    background: var(--clear-hover-bg);
+}
+
+/* Backspace button */
+.buttons button.backspace,
+button[data-action="backspace"] {
+    background: var(--backspace-bg);
+    color: var(--backspace-text);
+    border-color: var(--backspace-bg);
+}
+
+.buttons button.backspace:hover,
+button[data-action="backspace"]:hover,
+.buttons button.backspace:focus,
+button[data-action="backspace"]:focus {
+    background: var(--backspace-hover-bg);
+}
+
+/* --------------------------------------------------- */
+/*                Responsive Adjustments               */
+/* --------------------------------------------------- */
+@media (max-width: 600px) {
+    .calculator {
+        padding: 1rem;
+    }
+    .display {
+        height: 2.5rem;
+        font-size: 1.25rem;
+        line-height: 2.5rem;
+    }
+    .buttons button {
+        font-size: 1rem;
+        padding: 0.5rem;
+        min-height: 2.5rem;
+        min-width: 2.5rem;
+    }
+}
